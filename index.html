@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 全球数字内容年龄分级制度全景档案：ESRB、PEGI、CERO、MPA 与 Web RTA 规范 | 分级制度档案</title>
+  <meta name="description" content="系统梳理全球主流数字娱乐与出版内容年龄分级标准，涵括美国 ESRB/MPA、欧洲 PEGI、日本 CERO/映伦、台湾游戏与影视分级及 Web RTA 元标签规范，内置分级对照换算器与 RTA 代码生成器。">
+  <meta name="keywords" content="年龄分级制度,ESRB,PEGI,CERO,MPA,台湾游戏分级,RTA标签,18+年龄验证,数字出版合规,内容分级对照表">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 全球数字内容年龄分级制度全景档案">
+  <meta property="og:description" content="一页读懂 ESRB、PEGI、CERO、MPA、台湾分级与网页 RTA 标签标准，附交互式跨境分级换算器与站长合规清单。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 全球数字内容年龄分级制度全景档案：ESRB、PEGI、CERO、MPA 与 Web RTA 规范",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": {"@type": "Organization", "name": "分级制度档案研究组"},
+    "about": ["年龄分级", "ESRB", "PEGI", "CERO", "RTA元标签", "数字出版合规"]
+  }
+  </script>
+  <style>
+    /* Template #1: Swiss Civic Regulatory Poster */
+    :root {
+      --bg-light: #f5f3ed;
+      --bg-dark: #111110;
+      --paper-light: #ffffff;
+      --paper-dark: #191917;
+      --band-light: #eae6dc;
+      --band-dark: #23231f;
+      --ink-light: #121210;
+      --ink-dark: #f2f0e8;
+      --muted-light: #525048;
+      --muted-dark: #b3afa2;
+      --signal-light: #d9480f;
+      --signal-dark: #ff874d;
+      --amber-light: #b86f00;
+      --amber-dark: #f7c948;
+      --rule-light: #181815;
+      --rule-dark: #45443d;
+      --soft-rule-light: #d5d0c4;
+      --soft-rule-dark: #2f2e29;
+
+      --bg: var(--bg-light);
+      --paper: var(--paper-light);
+      --band: var(--band-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --signal: var(--signal-light);
+      --amber: var(--amber-light);
+      --rule: var(--rule-light);
+      --soft-rule: var(--soft-rule-light);
+      color-scheme: light dark;
+      accent-color: var(--signal);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --paper: var(--paper-dark);
+        --band: var(--band-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --signal: var(--signal-dark);
+        --amber: var(--amber-dark);
+        --rule: var(--rule-dark);
+        --soft-rule: var(--soft-rule-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --paper: light-dark(var(--paper-light), var(--paper-dark));
+        --band: light-dark(var(--band-light), var(--band-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --signal: light-dark(var(--signal-light), var(--signal-dark));
+        --amber: light-dark(var(--amber-light), var(--amber-dark));
+        --rule: light-dark(var(--rule-light), var(--rule-dark));
+        --soft-rule: light-dark(var(--soft-rule-light), var(--soft-rule-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    a { color: var(--signal); text-underline-offset: 3px; font-weight: 600; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Swiss Top Grid Header */
+    .civic-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 3px solid var(--rule);
+    }
+    .civic-bar-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.98rem;
+    }
+    .brand-stamp {
+      border: 2px solid var(--ink);
+      background: var(--amber);
+      color: #111;
+      padding: 0.08rem 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 1.15rem; font-size: 0.88rem; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    .nav a:hover { color: var(--signal); }
+
+    /* Poster Hero */
+    .hero {
+      background: var(--paper);
+      border-bottom: 3px solid var(--rule);
+    }
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+    }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-main {
+      padding: 3rem 1.5rem 2.7rem;
+      border-right: 2px solid var(--rule);
+    }
+    @media (max-width: 860px) { .hero-main { border-right: 0; border-bottom: 2px solid var(--rule); padding: 2.2rem 1.2rem; } }
+    .index-code {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.18rem 0.55rem;
+      background: var(--ink);
+      color: var(--paper);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 900;
+    }
+    .hero-lead {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 66ch;
+    }
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 2px solid var(--rule);
+      padding: 0.25rem 0.65rem;
+      font-weight: 900;
+      font-size: 0.82rem;
+      background: var(--band);
+    }
+    .rating-pill.hot { background: var(--signal); color: #fff; border-color: var(--signal); }
+
+    .hero-side {
+      padding: 2rem 1.4rem;
+      background: var(--band);
+      display: grid;
+      align-content: center;
+      gap: 1rem;
+    }
+    .hero-side h2 {
+      margin: 0;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 0.45rem;
+    }
+    .ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; font-size: 0.9rem; }
+    .ledger li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      border-bottom: 1px solid var(--soft-rule);
+      padding-bottom: 0.5rem;
+    }
+    .ledger li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ledger strong { font-family: ui-monospace, monospace; color: var(--signal); }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.8rem 1.25rem 4.2rem;
+      display: grid;
+      gap: 3.4rem;
+    }
+    .sec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-top: 3px solid var(--rule);
+      padding-top: 0.8rem;
+      margin-bottom: 1.3rem;
+    }
+    .sec-num {
+      font-family: ui-monospace, monospace;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--signal);
+    }
+    .sec-bar h2 { margin: 0; font-size: clamp(1.38rem, 2.3vw, 1.8rem); font-weight: 900; }
+    .sec-desc { margin: 0.25rem 0 0; width: 100%; color: var(--muted); font-size: 0.95rem; }
+
+    /* Interactive converter */
+    .converter {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.35rem;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .tier-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 2px solid var(--soft-rule);
+      background: var(--band);
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tier-label:has(input:checked) {
+      border-color: var(--signal);
+      background: var(--paper);
+    }
+    .equiv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+    }
+    .equiv-card {
+      border: 2px solid var(--rule);
+      background: var(--band);
+      padding: 1rem;
+    }
+    .equiv-region { font-size: 0.78rem; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; }
+    .equiv-code { font-size: 1.45rem; font-weight: 900; margin: 0.25rem 0; color: var(--signal); }
+    .equiv-note { font-size: 0.84rem; color: var(--muted); margin: 0; }
+
+    /* 6-system cards */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+    .sys-card {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .sys-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--soft-rule);
+      padding-bottom: 0.5rem;
+    }
+    .sys-head h3 { margin: 0; font-size: 1.08rem; }
+    .sys-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      background: var(--band);
+      border: 1px solid var(--rule);
+    }
+    .sys-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    /* Responsive table per modern-web-guidance */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 80vh);
+      container-type: inline-size;
+      background: var(--paper);
+      border: 2px solid var(--rule);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.91rem; }
+    caption {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 800;
+      background: var(--band);
+      border-bottom: 2px solid var(--rule);
+    }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--band); }
+    thead th { text-align: left; padding: 0.8rem 0.9rem; border-bottom: 2px solid var(--rule); white-space: nowrap; }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--paper);
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--soft-rule);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    tbody td { padding: 0.85rem 0.9rem; border-bottom: 1px solid var(--soft-rule); color: var(--muted); vertical-align: top; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    @container (width < 660px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tbody tr { margin: 0.85rem; border: 2px solid var(--rule); }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--band); border-bottom: 1px solid var(--rule); }
+      tbody td { padding: 0.62rem 0.9rem; border-bottom: 1px dashed var(--soft-rule); }
+      table {
+        --label-2: "管辖范围";
+        --label-3: "最高成年档";
+        --label-4: "法律效力";
+        --label-5: "关键描述标签";
+      }
+      tbody td:nth-child(2)::before { content: var(--label-2) "："; font-weight: 800; color: var(--ink); }
+      tbody td:nth-child(3)::before { content: var(--label-3) "："; font-weight: 800; color: var(--ink); }
+      tbody td:nth-child(4)::before { content: var(--label-4) "："; font-weight: 800; color: var(--ink); }
+      tbody td:nth-child(5)::before { content: var(--label-5) "："; font-weight: 800; color: var(--ink); }
+    }
+
+    /* RTA Generator & Case Study */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.3rem;
+    }
+    .panel {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.8rem;
+      align-content: start;
+    }
+    .panel h3 { margin: 0; font-size: 1.1rem; }
+    .panel p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .code-block {
+      margin: 0;
+      padding: 1rem;
+      background: var(--band);
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .check-stack { display: grid; gap: 0.55rem; font-size: 0.9rem; }
+    .check-stack label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; font-weight: 600; }
+
+    /* Brand-consistent-forms fallback */
+    @supports not (accent-color: var(--signal)) {
+      input[type="checkbox"].visually-hidden {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+      .check-stack label { position: relative; padding-left: 1.8rem; }
+      .check-stack input[type="checkbox"] + span::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.15rem;
+        height: 1.15rem;
+        border: 2px solid var(--rule);
+        background: var(--paper);
+      }
+      .check-stack input[type="checkbox"]:checked + span::before {
+        background: var(--signal);
+        border-color: var(--signal);
+      }
+      .check-stack input[type="checkbox"]:checked + span::after {
+        content: "✓";
+        position: absolute;
+        left: 0.22rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 900;
+      }
+    }
+
+    /* Native accessible accordion */
+    .accordion { display: grid; gap: 0.75rem; }
+    .accordion details {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      padding: 0.2rem 1.1rem;
+    }
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.88rem 0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::before {
+      content: "";
+      inline-size: 0.72em;
+      block-size: 0.72em;
+      flex-shrink: 0;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+    }
+    .accordion details[open] > summary::before { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before { transition: transform 0.2s ease; }
+      .accordion details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .accordion details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    .accordion details:not([open])::details-content { block-size: 0; }
+    .ans { padding: 0 0 1rem 1.35rem; color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      border-top: 3px solid var(--rule);
+      background: var(--paper);
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .foot {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="civic-bar">
+    <div class="civic-bar-in">
+      <a class="brand" href="#top"><span class="brand-stamp">STD-2026</span><span>全球内容分级制度档案 · Rating Standards</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#converter">跨境分级换算</a>
+        <a href="#systems">六大权威体系</a>
+        <a href="#matrix">法规对照表</a>
+        <a href="#rta">Web RTA 合规</a>
+        <a href="#faq">制度问答</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="index-code">DOSSIER NO. 01 // CONTENT CLASSIFICATION</span>
+        <h1>全球数字内容年龄分级制度全景档案</h1>
+        <p class="hero-lead">同一款游戏、同一部深夜动画或同一个线上出版平台，为什么在美国被划为 M 级、在日本必须标为 CERO Z 或 R-18、在网页端又需要声明 RTA 元标签？本文系统梳理 ESRB、PEGI、CERO、MPA、台湾分级与开放 Web 的 RTA 标准，并剖析 2026 年各国数字内容年龄隔离的工程落地实践。</p>
+        <div class="badge-strip" aria-label="常见分级标志">
+          <span class="rating-pill">ESRB · E / T / M / AO</span>
+          <span class="rating-pill">PEGI · 3 / 12 / 16 / 18</span>
+          <span class="rating-pill">CERO · A / B / C / D / Z</span>
+          <span class="rating-pill">台湾 · 普 / 護 / 輔 / 限</span>
+          <span class="rating-pill hot">WEB · RTA-5042</span>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="档案关键数据">
+        <h2>2026 全球分级治理趋势</h2>
+        <ul class="ledger">
+          <li><span>全球统一核心底线</span><strong>严禁涉未成年人违法内容</strong></li>
+          <li><span>跨平台联合机制</span><strong>IARC 国际年龄分级联盟</strong></li>
+          <li><span>网页端通用协议</span><strong>RTA Meta 标签 + 18+ 提示层</strong></li>
+          <li><span>欧洲 / 英国新趋势</span><strong>隐私保护型年龄断言令牌</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <section id="converter" aria-labelledby="conv-h">
+      <div class="sec-bar">
+        <span class="sec-num">01</span>
+        <h2 id="conv-h">交互式跨境年龄分级对照换算器</h2>
+        <p class="sec-desc">点击选择目标受众年龄段，实时查看北美、欧洲、日本、台湾及开放网页标准下的等效分级代号与核心约束。</p>
+      </div>
+      <div class="converter">
+        <div class="radio-row" role="radiogroup" aria-label="选择内容年龄档位">
+          <label class="tier-label"><input type="radio" name="ageTier" value="all"> <span>全年龄通用（0+）</span></label>
+          <label class="tier-label"><input type="radio" name="ageTier" value="teen"> <span>青少年辅导（12+ / 13+）</span></label>
+          <label class="tier-label"><input type="radio" name="ageTier" value="mature"> <span>高龄青少年（15+ / 16+）</span></label>
+          <label class="tier-label"><input type="radio" name="ageTier" value="adult" checked> <span>成年人限定（18+ 限制级）</span></label>
+        </div>
+        <div class="equiv-grid" id="equivGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="systems" aria-labelledby="sys-h">
+      <div class="sec-bar">
+        <span class="sec-num">02</span>
+        <h2 id="sys-h">六大数字娱乐与出版分级体系深度拆解</h2>
+        <p class="sec-desc">除了看「几岁能看」，专业审查机构还会同时标注暴力、恐惧、赌博机制、内购抽卡与成人主题等「内容描述符（Content Descriptors）」。</p>
+      </div>
+      <div class="sys-grid">
+        <article class="sys-card">
+          <div class="sys-head"><h3>ESRB（北美互动软件分级）</h3><span class="sys-tag">US / CA / MX</span></div>
+          <p>创立于 1994 年，由行业自律推动但被北美所有主机与零售商强制执行。除 E/E10+/T/M/AO 五档外，最具特色的是「互动元素（Interactive Elements）」标签，专门披露游戏内随机道具购买、用户自由交互与位置共享风险。</p>
+        </article>
+        <article class="sys-card">
+          <div class="sys-head"><h3>PEGI（泛欧游戏信息组织）</h3><span class="sys-tag">38 EUROPEAN COUNTRIES</span></div>
+          <p>采用极具辨识度的颜色编码数字标识（3、7、12、16、18），并配有 8 枚象形图标（如暴力、脏话、恐惧、赌博与游戏内购）。PEGI 18 在英国等司法辖区具备法定销售限制，向未成年人出售可能面临行政处罚。</p>
+        </article>
+        <article class="sys-card">
+          <div class="sys-head"><h3>CERO 与 EOCS（日本双轨分级）</h3><span class="sys-tag">JAPAN</span></div>
+          <p>日本市场形成清晰的分工：主机游戏由 CERO 负责（A/B/C/D/Z，其中 Z 级仅限 18 岁以上购买且受各地青少年条例约束）；PC 端视觉小说、同人软件与出版物则由 EOCS（软伦）及行业协会执行 18 禁审查与清晰封装标示。</p>
+        </article>
+        <article class="sys-card">
+          <div class="sys-head"><h3>MPA（美国电影协会）</h3><span class="sys-tag">CINEMA &amp; STREAMING</span></div>
+          <p>全球知名度最高的影视分级系统（G / PG / PG-13 / R / NC-17）。R 级允许 17 岁以下在成人陪同下入场，而 NC-17 明确禁止 17 岁及以下观影；Netflix、Apple TV+ 等流媒体则在此基础上衍生出 TV-MA 剧集分级。</p>
+        </article>
+        <article class="sys-card">
+          <div class="sys-head"><h3>台湾游戏软件与出版品分级</h3><span class="sys-tag">TAIWAN</span></div>
+          <p>游戏依《游戏软件分级管理办法》细分为普通级（0+）、保护级（6+）、辅 12 级、辅 15 级与限制级（18+）；出版品与网页内容同样设有明确限制级标识与警示页机制，既保护未成年人也保障成年人合法知情权与消费选择。</p>
+        </article>
+        <article class="sys-card">
+          <div class="sys-head"><h3>Web RTA 与 IARC 国际联盟</h3><span class="sys-tag">OPEN WEB</span></div>
+          <p>针对无统一实体审批机构的开放互联网，ASACP 推出的 RTA（Restricted To Adults）元标签允许网站在 HTML 头部主动声明 18+ 属性，配合浏览器家长控制软件实现自动过滤；数字商店则广泛接入 IARC 一键生成多国分级证书。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="matrix" aria-labelledby="mat-h">
+      <div class="sec-bar">
+        <span class="sec-num">03</span>
+        <h2 id="mat-h">全球主流分级体系法规与执行力度对照表</h2>
+        <p class="sec-desc">横向对比六大体系的覆盖媒介、最高成年档名称、法律强制力与核心披露要素。</p>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="rating-tbl-cap" class="table-wrapper">
+        <table>
+          <caption id="rating-tbl-cap">2026 全球内容年龄分级标准核心参数矩阵</caption>
+          <thead>
+            <tr>
+              <th>分级机构 / 协议</th>
+              <th>管辖范围</th>
+              <th>最高成年档</th>
+              <th>法律效力</th>
+              <th>关键描述标签</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>ESRB</th>
+              <td>美国、加拿大、墨西哥主机与数字游戏</td>
+              <td>M（17+） / AO（18+）</td>
+              <td>行业自律 + 主机商与零售渠道强制执行</td>
+              <td>内容描述符 + 抽卡/内购/在线互动提示</td>
+            </tr>
+            <tr>
+              <th>PEGI</th>
+              <td>欧洲 38 国游戏与数字商店</td>
+              <td>PEGI 18</td>
+              <td>多国立法强制（如英国、荷兰等）</td>
+              <td>8 枚视觉象形图标 + 在线互动与微交易</td>
+            </tr>
+            <tr>
+              <th>CERO / EOCS</th>
+              <td>日本主机游戏 / PC 软件与同人作品</td>
+              <td>CERO Z（18+） / R-18</td>
+              <td>结合地方《青少年健全育成条例》强制执行</td>
+              <td>9 项内容图标 + 明确 18 岁以上禁止向未成年出售</td>
+            </tr>
+            <tr>
+              <th>MPA / TV Guidelines</th>
+              <td>美国院线电影与主流流媒体剧集</td>
+              <td>R（17+ 陪同） / NC-17 / TV-MA</td>
+              <td>院线与流媒体平台行业强制标准</td>
+              <td>简明分级理由说明（Rating Reason）</td>
+            </tr>
+            <tr>
+              <th>台湾分级管理办法</th>
+              <td>台湾地区数字游戏、影视与出版品</td>
+              <td>限制级（18+）</td>
+              <td>法定行政规范，平台需完成登录与标示义务</td>
+              <td>暴力、烟酒、不当言语、成人题材等清晰标注</td>
+            </tr>
+            <tr>
+              <th>RTA（Web 协议）</th>
+              <td>全球开放互联网 18+ 站点与资料库</td>
+              <td>RTA-5042（Adult / 18+）</td>
+              <td>行业通行技术标准，配合家长过滤器生效</td>
+              <td>HTML Meta 元标签 + 首次访问成年确认层</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rta" aria-labelledby="rta-h">
+      <div class="sec-bar">
+        <span class="sec-num">04</span>
+        <h2 id="rta-h">开放网页如何落地 18+ 合规？RTA 标签生成器与中文站样本</h2>
+        <p class="sec-desc">对于合法面向成年用户的数字目录、资料库或评论站，主动声明元数据与清晰的边界说明远比「隐藏遮掩」更利于长期合规与搜索引擎理解。</p>
+      </div>
+      <div class="split-2">
+        <div class="panel">
+          <h3>Web 站长 18+ 声明代码生成器</h3>
+          <p>勾选需要启用的合规声明项，右侧代码区将实时输出标准 HTML 头部与结构化边界提示：</p>
+          <div class="check-stack">
+            <label for="opt-rta"><input type="checkbox" id="opt-rta" class="visually-hidden" checked><span>标准 RTA 家长过滤标签（RTA-5042）</span></label>
+            <label for="opt-rating"><input type="checkbox" id="opt-rating" class="visually-hidden" checked><span>通用 Meta Rating 声明（adult）</span></label>
+            <label for="opt-gate"><input type="checkbox" id="opt-gate" class="visually-hidden" checked><span>本地存储年龄确认层注释（不收集身份资料）</span></label>
+            <label for="opt-dmca"><input type="checkbox" id="opt-dmca" class="visually-hidden"><span>版权下架与纠错联系声明</span></label>
+          </div>
+          <pre class="code-block" id="rtaOut"></pre>
+        </div>
+
+        <article class="panel">
+          <h3>中文垂直资料库的合规工程样本</h3>
+          <p>在中文互联网生态里，面向成年用户的内容资讯常面临「无分级提示」「真假入口混杂」与「盗版播放混为一谈」三大乱象。近年来，一批规范化运营的垂直资料站开始严格采用国际通行的合规工程实践：</p>
+          <p>例如专门整理成人短剧、动漫、漫画、小说、写真与 AI 平台等品牌文字资料与官方入口核验记录的 <a href="https://chengrenbaike.com/" rel="noopener">成人百科</a>，就在全站 HTML 头部规范部署了 <code>rating="adult"</code> 与 <code>RTA-5042</code> 标签，并设置了仅在浏览器本地记录的 18+ 确认层（不收集用户身份隐私）；同时通过编辑方针把「公开事实文字资料索引」与「内容播放、阅读或下载」彻底解耦，并公开划出「严禁收录涉未成年人、偷拍、非自愿及违法交易内容」的硬性红线。</p>
+          <p>这种「技术元标签声明 + 清晰内容边界 + 公开纠错记录」的组合，正是 2026 年垂直内容目录站点可持续运营的参考范式。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="accordion" id="faq" aria-labelledby="faq-h">
+      <div class="sec-bar">
+        <span class="sec-num">05</span>
+        <h2 id="faq-h">数字内容年龄分级常见问题（FAQ）</h2>
+        <p class="sec-desc">厘清分级制度、家长控制软件与跨境发行审核之间的常见误区。</p>
+      </div>
+      <details open>
+        <summary>为什么同一款游戏在欧美拿了 ESRB M 级（17+），在日本却可能被评为 CERO Z（18+）或需要修改画面？</summary>
+        <div class="ans">各国审查文化侧重点截然不同：北美 ESRB 与欧洲 PEGI 对动作暴力容忍度相对较高，但对特定裸露或赌博机制极为敏感；日本 CERO 则对写实肢体伤害极其严格，因此许多欧美 3A 动作游戏在发行日版时必须调整特效才能过审。</div>
+      </details>
+      <details>
+        <summary>网站加上 RTA Meta 标签后，普通成年用户的浏览器会被拦截吗？</summary>
+        <div class="ans">不会。RTA 标签本身不会阻止正常浏览器加载网页，它只是一份供家长控制软件（如家庭路由过滤、儿童模式设备、SafeSearch 系统）识别的标准信号。开启儿童保护的设备读到该标签后才会自动拦截，从而兼顾未成年人保护与成年人正常访问。</div>
+      </details>
+      <details>
+        <summary>什么是 2026 年欧洲和英国讨论最多的「双盲年龄验证（Privacy-Preserving Age Verification）」？</summary>
+        <div class="ans">传统实名认证要求用户把证件上传给内容网站，极易引发隐私泄露；双盲零知识证明机制则由独立可信的第三方钱包或系统级身份模块只向目标网站返回一个「已满 18 岁 = True」的一次性加密令牌，网站既完成合规核验，又永远不知道访客的真实姓名或证件号。</div>
+      </details>
+      <details>
+        <summary>想查看不同 18+ 数字内容品牌的官方分类、年龄规定与已核验入口，有哪些合规参考方式？</summary>
+        <div class="ans">除查阅各平台官网底部的法律条款与分级说明外，也可以参考坚持人工核验、不提供播放下载的文字资料库，例如 <a href="https://chengrenbaike.com/" rel="noopener">成人百科</a> 的品牌词条与收录标准公示，确认平台年龄要求与正规入口后再访问。</div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div><strong>全球内容分级制度档案 · Rating Standards</strong> — 专注数字娱乐法规、内容分级标准与开放 Web RTA 协议科普。</div>
+      <div>中文分级资料库规范参考：<a href="https://chengrenbaike.com/" rel="noopener">成人百科</a> · 2026-12-09</div>
+    </div>
+  </footer>
+
+  <script>
+    const tierData = {
+      all: [
+        { r: '北美游戏 · ESRB', c: 'E (Everyone)', n: '适合所有年龄，最多含极轻微卡通冲突' },
+        { r: '欧洲游戏 · PEGI', c: 'PEGI 3 / 7', n: '无惊吓与成人主题，适合儿童与家庭' },
+        { r: '日本主机 · CERO', c: 'CERO A', n: '全年龄対象，无明显限制内容' },
+        { r: '美国影视 · MPA', c: 'G / PG', n: '大众观影或建议家长适度引导' },
+        { r: '台湾分级', c: '普通级 (0+)', n: '一般大众皆可浏览使用' },
+        { r: '开放 Web 标准', c: 'rating="general"', n: '无需 18+ 提示层与 RTA 标记' }
+      ],
+      teen: [
+        { r: '北美游戏 · ESRB', c: 'T (Teen 13+)', n: '可能含中度奇幻战斗、少量暗示或粗口' },
+        { r: '欧洲游戏 · PEGI', c: 'PEGI 12', n: '含非写实暴力或轻度情感暗示' },
+        { r: '日本主机 · CERO', c: 'CERO B (12+)', n: '12 岁以上适用，常见于少年向作品' },
+        { r: '美国影视 · MPA', c: 'PG-13', n: '13 岁以下建议家长特别注意' },
+        { r: '台湾分级', c: '辅 12 级 (12+)', n: '未满 12 岁不宜使用，含轻度打斗或恋爱元素' },
+        { r: '开放 Web 标准', c: '一般站内分级', n: '明确标注题材标签与阅读提示' }
+      ],
+      mature: [
+        { r: '北美游戏 · ESRB', c: 'M (Mature 17+)', n: '含较强冲突、成熟主题或粗俗语言' },
+        { r: '欧洲游戏 · PEGI', c: 'PEGI 16', n: '写实程度更高，接近成人向叙事边界' },
+        { r: '日本主机 · CERO', c: 'CERO C / D (15+/17+)', n: '15–17 岁适用，常见悬疑推理与深夜番改编' },
+        { r: '美国影视 · MPA', c: 'R (17+ 陪同)', n: '17 岁以下需由成年监护人陪同观看' },
+        { r: '台湾分级', c: '辅 15 级 (15+)', n: '15 岁以上适用，常见成熟悬疑与社会议题' },
+        { r: '开放 Web 标准', c: 'Mature Warning', n: '建议在登录态或分区入口给出成熟内容提醒' }
+      ],
+      adult: [
+        { r: '北美游戏 · ESRB', c: 'AO (Adults Only 18+)', n: '仅限成年人，主流主机与常规零售商店不予上架' },
+        { r: '欧洲游戏 · PEGI', c: 'PEGI 18', n: '法定成年分级，涵盖强成人主题与高强度写实内容' },
+        { r: '日本主机/PC', c: 'CERO Z / R-18', n: '严禁向未满 18 岁出售，线上平台须成年验证' },
+        { r: '美国影视 · MPA', c: 'NC-17 / TV-MA', n: '明确禁止 17 岁及以下人士入场或无限制观看' },
+        { r: '台湾分级', c: '限制级 (18+)', n: '未满 18 岁不得浏览购买，需设置明确警示标语' },
+        { r: '开放 Web 标准', c: 'RTA-5042 (18+)', n: 'HTML 声明 RTA 标签 + 18+ 年龄确认拦截层' }
+      ]
+    };
+
+    const grid = document.getElementById('equivGrid');
+    function renderTier(key) {
+      grid.innerHTML = tierData[key].map(item =>
+        '<div class="equiv-card"><div class="equiv-region">' + item.r + '</div><div class="equiv-code">' + item.c + '</div><p class="equiv-note">' + item.n + '</p></div>'
+      ).join('');
+    }
+    document.querySelectorAll('input[name="ageTier"]').forEach(r => {
+      r.addEventListener('change', () => renderTier(r.value));
+    });
+    renderTier('adult');
+
+    const optRta = document.getElementById('opt-rta');
+    const optRating = document.getElementById('opt-rating');
+    const optGate = document.getElementById('opt-gate');
+    const optDmca = document.getElementById('opt-dmca');
+    const rtaOut = document.getElementById('rtaOut');
+
+    function updateRta() {
+      const lines = ['<!-- 放置于 HTML <head> 区块内 -->'];
+      if (optRating.checked) lines.push('<meta name="rating" content="adult">');
+      if (optRta.checked) lines.push('<meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">');
+      if (optGate.checked) lines.push('<!-- 首次访问触发本地 localStorage 18+ 年龄确认层，不采集个人身份资料 -->');
+      if (optDmca.checked) lines.push('<link rel="license" href="/terms-and-dmca/">');
+      if (lines.length === 1) lines.push('<!-- 请至少勾选一项合规声明 -->');
+      rtaOut.textContent = lines.join('\n');
+    }
+    [optRta, optRating, optGate, optDmca].forEach(el => el.addEventListener('change', updateRta));
+    updateRta();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 部署说明 — GitHub Pages（站点 01：全球数字内容年龄分级制度全景档案）
+
+- 独立文件夹：`github-01-global-age-rating-systems`
+- 视觉模板风格：瑞士市政规范海报风（高对比黑线网格 + 警示橘黄分级印章）
+- 特色内容：全球 6 大分级体系（ESRB/PEGI/CERO/MPA/台湾分级/Web RTA）深度解析、交互式跨境分级对照换算器、Web RTA 标签生成器、合规中文资料库案例（自然指向「成人百科」`https://chengrenbaike.com/`）
+
+## GitHub Pages 上传步骤
+1. 在 GitHub 新建公开仓库（如 `global-age-rating-systems`）。
+2. 将本文件夹内的 `index.html`、`robots.txt`、`sitemap.xml` 上传至仓库根目录（`main` 分支）。
+3. 进入 **Settings → Pages → Build and deployment**，选择 **Deploy from a branch** → `main` / `/ (root)`，保存等待约 1 分钟上线。
